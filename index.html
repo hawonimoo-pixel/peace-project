@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PeaceBuilders | Conflict Prevention System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ========== HEADER / NAVIGATION ========== -->
+    <header>
+        <div class="container">
+            <h1>🕊️ PeaceBuilders</h1>
+            <nav>
+                <a href="#home">Home</a>
+                <a href="#focus">Focus Areas</a>
+                <a href="#warning">Early Warning</a>
+                <a href="#report">Report Incident</a>
+                <a href="#reports">View Reports</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+
+        <!-- ========== HERO SECTION ========== -->
+        <section id="home" class="hero">
+            <div class="container">
+                <h2>Stop Violence Before It Starts</h2>
+                <p>We help communities prevent conflict through early warning systems, dialogue, and youth engagement programs.</p>
+                <button onclick="scrollToSection('focus')" class="btn btn-primary">Explore Our Work →</button>
+                <button onclick="scrollToSection('report')" class="btn btn-outline">Report an Incident</button>
+            </div>
+        </section>
+
+        <!-- ========== FOCUS AREAS SECTION (6 CARDS) ========== -->
+        <section id="focus">
+            <div class="container">
+                <h2>🎯 Our Focus Areas</h2>
+                <div class="grid" id="cardsContainer">
+                    <!-- Cards will be inserted here by JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== EARLY WARNING SYSTEM ========== -->
+        <section id="warning" class="warning-section">
+            <div class="container">
+                <h2>⚠️ Community Early Warning System</h2>
+                <div class="warning-box">
+                    
+                    <!-- Hate Speech Meter -->
+                    <div class="indicator">
+                        <p>🗣️ Hate Speech Level: <strong id="hateValue">25</strong>%</p>
+                        <div class="bar">
+                            <div class="bar-fill" id="hateBar" style="width: 25%;"></div>
+                        </div>
+                    </div>
+
+                    <!-- Tension Meter -->
+                    <div class="indicator">
+                        <p>💢 Community Tension: <strong id="tensionValue">30</strong>%</p>
+                        <div class="bar">
+                            <div class="bar-fill" id="tensionBar" style="width: 30%;"></div>
+                        </div>
+                    </div>
+
+                    <!-- Misinformation Meter -->
+                    <div class="indicator">
+                        <p>📰 Misinformation Spread: <strong id="misinfoValue">15</strong>%</p>
+                        <div class="bar">
+                            <div class="bar-fill" id="misinfoBar" style="width: 15%;"></div>
+                        </div>
+                    </div>
+
+                    <!-- Risk Display -->
+                    <div id="riskBox" class="risk-box risk-low">
+                        ✅ LOW RISK - Community is peaceful and calm
+                    </div>
+
+                    <!-- Control Buttons -->
+                    <div class="button-group">
+                        <button onclick="simulateCrisis()" class="btn btn-warning">⚠️ Simulate Tension Increase</button>
+                        <button onclick="resetRisk()" class="btn btn-secondary">Reset to Normal</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== REPORT INCIDENT FORM ========== -->
+        <section id="report">
+            <div class="container">
+                <h2>📢 Report an Incident</h2>
+                <div class="form-container">
+                    <form id="reportForm">
+                        <input type="text" id="reportTitle" placeholder="What happened? (e.g., Hate speech, fight, fake news)" required>
+                        
+                        <textarea id="reportDesc" rows="3" placeholder="Describe where and when this happened..."></textarea>
+                        
+                        <select id="reportCategory">
+                            <option value="Hate Speech">🗣️ Hate Speech</option>
+                            <option value="Community Conflict">💢 Community Conflict / Fight</option>
+                            <option value="Misinformation">📰 Fake News / Misinformation</option>
+                            <option value="Radicalization">⚠️ Youth Radicalization Concern</option>
+                        </select>
+                        
+                        <button type="submit" class="btn btn-primary">Submit Report →</button>
+                    </form>
+                    <div id="formMessage"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== REPORTS LIST SECTION ========== -->
+        <section id="reports">
+            <div class="container">
+                <h2>📋 Incident Reports & Status</h2>
+                <div class="report-stats" id="reportStats">
+                    Total Reports: 0 | Pending: 0 | In Progress: 0 | Resolved: 0
+                </div>
+                <div class="reports-table-container">
+                    <table id="reportsTable">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Title</th>
+                                <th>Category</th>
+                                <th>Date</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="reportsTableBody">
+                            <tr>
+                                <td colspan="6" style="text-align: center;">No reports yet. Submit one above!</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== IMPACT STATS SECTION ========== -->
+        <section id="impact">
+            <div class="container">
+                <h2>📊 Our Impact</h2>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <h3 id="totalReportsCount">0</h3>
+                        <p>Reports Handled</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>45+</h3>
+                        <p>Community Dialogues</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>12</h3>
+                        <p>Early Warnings Issued</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>600+</h3>
+                        <p>Youth Engaged</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ========== FOOTER ========== -->
+    <footer>
+        <div class="container">
+            <p>© 2026 PeaceBuilders | Building peaceful communities together</p>
+            <p class="footer-contact">✉️ peace@peacebuilders.org | 📞 +254 700 123 456</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
